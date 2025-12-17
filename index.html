@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Embroidery Design Store</title>
+    <style>
+        /* Global Styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            text-align: center;
+        }
+
+        /* Header and Navigation */
+        header {
+            background-color: #295a8d;
+            color: rgb(219, 21, 21);
+            padding: 15px 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1100px;
+            margin: auto;
+            padding: 0 20px;
+        }
+
+        /* Logo Styling */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img {
+    width: 50px;  /* Adjust size as needed */
+    height: auto;
+}
+
+.logo span {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+
+        .nav-links {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-links li {
+            display: inline;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: white;
+            font-size: 18px;
+        }
+        .slider {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            overflow: hidden;
+        }
+        .slides {
+            display: flex;
+            width: 100%;
+            animation: slide 10s infinite;
+        }
+        .slide {
+            width: 100%;
+            flex: 0 0 auto;
+        }
+        .slide img {
+            width: 100%;
+            height: 600px;
+        }
+        
+        @keyframes slide {
+            0% { transform: translateX(0); }
+            33% { transform: translateX(-100%); }
+            66% { transform: translateX(-200%); }
+            100% { transform: translateX(0); }
+        }
+
+
+       /* Hero Section */
+.hero {
+    position: relative;
+    background-color: #fff5f7;
+    padding: 5rem 0;
+    overflow: hidden;
+  }
+  
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url('https://images.unsplash.com/photo-1597484661643-2f5fef640dd1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.1;
+    z-index: 1;
+  }
+  
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: var(--primary-light);
+    color: var(--primary-dark);
+    padding: 0.5rem 1rem;
+    border-radius: 2rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .hero h1 {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    color: var(--text-dark);
+  }
+  
+  .hero p {
+    font-size: 1.125rem;
+    color: var(--text-light);
+    margin-bottom: 2rem;
+  }
+  
+  .hero-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+  }
+        /* Shop Section Animations */
+.shop {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+/* Animation for product items */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.product-grid {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* Product item animations */
+.product-item {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+    width: 250px;
+    text-align: center;
+    opacity: 0;  /* Initially hidden */
+    animation: fadeInUp 0.8s ease-in-out forwards;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Adding animation delay to each product */
+.product-item:nth-child(1) { animation-delay: 0.2s; }
+.product-item:nth-child(2) { animation-delay: 0.4s; }
+.product-item:nth-child(3) { animation-delay: 0.6s; }
+.product-item:nth-child(4) { animation-delay: 0.8s; }
+
+.product-item img {
+    width: 100%;
+    height: 300px;
+    border-radius: 5px;
+    transition: transform 0.3s ease-in-out;
+}
+
+/* Hover effect on product images */
+.product-item:hover img {
+    transform: scale(1.1);
+}
+
+/* Hover effect on product item */
+.product-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Product button animation */
+.product-item button {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    width: 100%;
+    transition: background 0.3s ease;
+}
+
+.product-item button:hover {
+    background-color: #218838;
+}
+.services {
+    background-color: #e2e3e4;
+    padding: 50px 20px;
+}
+.services h2 {
+    
+    font-size: 2em;
+    margin-bottom: 10px;
+}
+.services p {
+    font-size: 1.1em;
+    color: #555;
+}
+.service-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+.service-box {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 6px rgba(0,0,0,0.1);
+    max-width: 300px;
+    transition: transform 0.3s ease-in-out;
+    animation: fadeInUp 0.8s ease-in-out;
+}
+.service-box:hover {
+    transform: translateY(-10px);
+}
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.service-box i {
+    font-size: 2em;
+    color: #d43f57;
+    margin-bottom: 10px;
+}
+.service-box h3 {
+    font-size: 1.3em;
+}
+.service-box p {
+    font-size: 1em;
+    color: #555;
+}
+
+         /* Contact Us Section */
+        
+        .contact {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 6px rgba(0,0,0,0.1);
+            max-width: 1200px;
+            text-align: center;
+            animation: fadeIn 1s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .contact-info p {
+            margin: 10px 0;
+        }
+        .social-icons i {
+            margin: 0 10px;
+            cursor: pointer;
+            transition: transform 0.3s ease-in-out;
+        }
+        .social-icons i:hover {
+            transform: scale(1.2);
+        }
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .contact-form button {
+            background: #333;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .contact-form button:hover {
+            background: #555;
+        }
+
+        /* Footer */
+        footer {
+            width: 100%;
+            background: #295a8d;
+        }
+        
+        .footer-container .content_1 img {
+            height: 25px;
+            width: 180px;
+        }
+        
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            padding: 60px 0;
+        }
+        
+        .footer-container h4 {
+            color: aliceblue;
+            font-weight: 500;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+            font-size: 18px;
+        }
+        
+        .footer-container a {
+            display: block;
+            text-decoration: none;
+            color: aliceblue;;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        
+        .footer-container .content_1 p,
+        .footer-container .content_4 p {
+            color: aliceblue;
+            margin: 25px 0;
+            font-size: 14px;
+        }
+        
+        .footer-container .content_4 input[type="email"] {
+            background: #295a8d;
+            border: none;
+            color: var(--white);
+            outline: none;
+            padding: 15px 0;
+        }
+        
+        .footer-container .content_4 .f-mail {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .footer-container .content_4 .bx {
+            color: var(--white);
+        }
+        
+        .f-design {
+            width: 100%;
+            color: var(--white);
+            text-align: center;
+        }
+        
+        .f-design .f-design-txt {
+            border-top: 1px solid var(--grey);
+            padding: 25px 0;
+            font-size: 14px;
+            color: aliceblue;
+        }
+    </style>
+    <script>
+        function applyFilters() {
+            let category = document.getElementById("categoryFilter").value;
+            let price = document.getElementById("priceFilter").value;
+            
+            document.querySelectorAll(".product-item").forEach(item => {
+                let itemCategory = item.getAttribute("data-category");
+                let itemPrice = item.getAttribute("data-price");
+                
+                let categoryMatch = (category === "all" || itemCategory === category);
+                let priceMatch = (price === "all" || itemPrice === price);
+                
+                if (categoryMatch && priceMatch) {
+                    item.style.display = "block";
+                } else {
+                    item.style.display = "none";
+                }
+            });
+        }
+
+        function addToCart(productName, price) {
+            alert(productName + " added to cart! Price: " + price);
+        }
+
+        function buyNow(productName, price) {
+            alert("Redirecting to buy: " + productName + " Price: " + price);
+        }
+    </script>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="E:\khodiyar art\image\2.png" alt="Khodiyar Art Logo">
+                <span>Khodiyar Art</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="card.html">Cart</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+    <div class="slider">
+        <div class="slides">
+            <div class="slide"><img src="E:\khodiyar art\image\WhatsApp Image 2025-02-19 at 11.04.06_7c8f706d.jpg" alt="Slide 1"></div>
+            <div class="slide"><img src="E:\khodiyar art\image\WhatsApp Image 2025-02-22 at 12.13.18_856b2f39.jpg" alt="Slide 2"></div>
+            <div class="slide"><img src="E:\khodiyar art\image\d-ng-ph-c-h-i-tri-u-euOA6oQIfIc-unsplash.jpg" alt="Slide 3"></div>
+            
+        </div>
+    </div>
+
+    <section id="home" class="hero">
+        <div class="container">
+          <div class="hero-content">
+            <div class="badge">
+              <img src="E:\khodiyar art\image\2.png" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-needle"><path d="M3 21c-.6-.6-1-1.2-1-2a4 4 0 0 1 4-4c.8 0 1.5.2 2 .6l3.4-3.4a3 3 0 0 1-.3-4.2 3 3 0 0 1 4.2.3 3 3 0 0 1-.3 4.2l3.4 3.4c.4-.5 1.2-.7 2-.6a4 4 0 0 1 4 4c0 .8-.4 1.4-1 2"/><path d="m5 11 5.5 5.5"/><path d="m13.5 5 5.5 5.5"/><path d="M8 8h0"/><path d="M16 16h0"/></svg>
+              <span>khodiyar art with love</span>
+            </div>
+            <h1>Beautiful Custom Embroidery For Every Occasion</h1>
+            <p>Transform your fabrics into works of art with our premium embroidery designs. From personalized gifts to custom apparel, we bring your vision to life.</p>
+            <div class="hero-buttons">
+              <a href="shop.html" class="btn btn-primary">Explore Designs</a>
+              <a href="contact.html" class="btn btn-secondary">Get a Quote</a>
+            </div>
+          </div>
+        </div>
+      </section>
+  
+
+    <section class="shop">
+        <h1>Embroidery Designs</h1>
+        <div class="filters">
+            <select id="categoryFilter">
+                <option value="all">All Categories</option>
+                <option value="Embroidery">Embroidery</option>
+                <option value="print & Embroidery">Print & Embroidery</option>
+                <option value="clothing Emboss">Clothing Emboss</option>
+                <option value="cotton Embroidery">Cotton Embroidery</option>
+            </select>
+            <select id="priceFilter">
+                <option value="all">All Prices</option>
+                <option value="low">0 - 300</option>
+                <option value="mid">300 - 700</option>
+                <option value="high">700 - 900</option>
+            </select>
+            <button onclick="applyFilters()">Apply Filters</button>
+        </div>
+
+        <div class="product-grid">
+            <div class="product-item" data-category="Embroidery" data-price="low">
+                <img src="E:\khodiyar art\image\WhatsApp Image 2025-02-22 at 11.54.28_e3e523e3.jpg" alt="Embroidery">
+                <h3>Embroidery</h3>
+                <p>300</p>
+                <a href="shop.html"><button onclick="buyNow('Embroidery', 300)">Buy Now</button></a>
+                
+            </div>
+            
+
+            <div class="product-item" data-category="print & Embroidery" data-price="mid">
+                <img src="E:\khodiyar art\image\WhatsApp Image 2025-02-19 at 11.04.06_2582c625.jpg" alt="Print & Embroidery">
+                <h3>Print & Embroidery</h3>
+                <p>500</p>
+                <a href="shop2.html"><button onclick="buyNow('Print & Embroidery', 500)">Buy Now</button></a>
+            </div>
+
+            <div class="product-item" data-category="clothing Emboss" data-price="high">
+                <img src="E:\khodiyar art\image\WhatsApp Image 2025-02-22 at 11.55.03_be76a92b.jpg" alt="Clothing Emboss">
+                <h3>Clothing Emboss</h3>
+                <p>700</p>
+                <a href="shop4.html"><button onclick="buyNow('Clothing Emboss', 700)">Buy Now</button></a>
+            </div>
+
+            <div class="product-item" data-category="cotton Embroidery" data-price="high">
+                <img src="E:\khodiyar art\image\bon.jpg" alt="Cotton Embroidery">
+                <h3>Cotton Embroidery</h3>
+                <p>900</p>
+                <a href="shop3.html"><button onclick="buyNow('Cotton Embroidery', 900)">Buy Now</button></a>
+            </div>
+        </div>
+    </section>
+    <section class="services">
+        <h2>Our Services</h2>
+        <p>From custom designs to bulk orders, we offer comprehensive embroidery services to meet your needs.</p>
+        <div class="service-container">
+            <div class="service-box">
+                <i class="fas fa-tshirt"></i>
+                <h3>Custom Embroidery</h3>
+                <p>Personalize your items with custom designs, monograms, or logos. Perfect for gifts, business apparel, and special occasions.</p>
+            </div>
+            <div class="service-box">
+                <i class="fas fa-file-alt"></i>
+                <h3>Digitizing Services</h3>
+                <p>We convert your artwork, logos, or designs into embroidery-ready digital files with precision and attention to detail.</p>
+            </div>
+            <div class="service-box">
+                <i class="fas fa-cut"></i>
+                <h3>Bulk Orders</h3>
+                <p>Special rates for bulk orders. Perfect for businesses, teams, schools, and events requiring multiple embroidered items.</p>
+            </div>
+            <div class="service-box">
+                <i class="fas fa-heart"></i>
+                <h3>Embroidery Workshops</h3>
+                <p>Learn the art of embroidery with our beginner-friendly workshops. All materials provided in a supportive environment.</p>
+            </div>
+        </div>
+    </section>
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <section class="contact">
+        <h2>Get In Touch</h2>
+        <p>Have questions or ready to start your custom embroidery project? <strong>Reach</strong> out to us!</p>
+        
+        <div class="contact-info">
+            <p><i class="fas fa-map-marker-alt"></i> <strong>Address:</strong> chandra dimanond estesd 24 ground foler near krishna vidiyalay bapunagar</p>
+            <p><i class="fas fa-phone"></i> <strong>Phone:</strong> +91 9723447948 </p>
+            <p><i class="fas fa-envelope"></i> <strong>Email:</strong>khodiyarart123@gmail.com</p>
+            <div class="social-icons">
+                <i class="fab fa-instagram"></i>
+                <i class="fab fa-facebook"></i>
+                <i class="fab fa-twitter"></i>
+            </div>
+        </div>
+        
+        <form class="contact-form">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <input type="text" placeholder="Subject" required>
+            <textarea placeholder="Your Message" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </section>
+
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    
+
+    <footer>
+        <div class="footer-container container">
+            <div class="content_1">
+              <h1 style="color:  aliceblue;">embroidery store</h1>
+                <p>The customer is at the heart of our<br>unique business model, which includes<br>design.</p>
+                <img src="D:\rudra  123\Jewellery-website-main\Jewellery-website-main\images\icon\papyel2.png" alt="cards">
+            </div>
+            <div class="content_2">
+                <h4>SHOPPING</h4>
+                <a href="shop.html">embroidery</a>
+                <a href="shop2.html">print & embroidery</a>
+                <a href="shop4.html">clothing Emboss</a>
+                <a href="shop3.html">cottan embroidery</a>
+            </div>
+            <div class="content_3">
+                <h4>SHOPPING</h4>
+                <a href="contact.html">Contact Us</a>
+                <a >Payment Method</a>
+                <a>Delivery</a>
+                <a>Return and Exchange</a>
+            </div>
+            <div class="content_4">
+                <h4>NEWLETTER</h4>
+                <p>Be the first to know about new<br>arrivals, look books, sales & promos!</p>
+                <div class="f-mail">
+
+                    <i class='bx bx-envelope'></i>
+                </div>
+                <hr>
+            </div>
+        </div>
+        <div class="f-design">
+            <div class="f-design-txt container">
+                <p>Copyright &copy; 2025 EmbroideryStore. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
